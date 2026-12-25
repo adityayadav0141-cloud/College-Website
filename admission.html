@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admissions | IIT Delhi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="admission">
+    <!-- The same header and footer are used on all eight pages. -->
+    <header></header>
+    <main class="container page">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Admissions</p>
+        <h1>Admissions</h1>
+
+        <div class="columns">
+            <section id="undergraduate">
+                <h2>Undergraduate</h2>
+                <p>The four-year B.Tech programme combines core engineering courses with laboratory work and a final project. Applicants study Physics, Chemistry and Mathematics in Class 12 and qualify through JEE Advanced.</p>
+                <a class="more" href="academics.html#departments">View Departments</a>
+            </section>
+            <section id="postgraduate">
+                <h2>Postgraduate</h2>
+                <p>Sample applications for M.Tech, M.Sc and PhD programmes are open until 5 January 2027. Select your programme below after checking the qualifying degree, entrance exam and fee information.</p>
+                <a class="more" href="academics.html#courses">Courses and Fees</a>
+            </section>
+        </div>
+
+        <section id="apply">
+            <h2>Admission Form</h2>
+            <p>All fields are required. Use sample details for this demonstration. Nothing is saved or sent.</p>
+            <!-- Labelled inputs are checked in script.js before the details are displayed. -->
+            <form id="admission-form" class="form-box" novalidate>
+                <div class="fields">
+                    <label>Full Name
+                        <input type="text" name="fullName" required>
+                    </label>
+                    <label>Father's Name
+                        <input type="text" name="fatherName" required>
+                    </label>
+                    <label>Email Address
+                        <input type="email" name="email" placeholder="name@example.com" required>
+                    </label>
+                    <label>Mobile Number
+                        <input type="tel" name="mobile" placeholder="10 digits starting with 6–9" required>
+                    </label>
+                    <label>Date of Birth
+                        <input type="date" name="birthDate" required>
+                    </label>
+                    <label>Gender
+                        <select name="gender" required>
+                            <option value="">Select gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </label>
+                    <label class="wide">Address
+                        <textarea name="address" rows="2" required></textarea>
+                    </label>
+                    <label>Class 12 Percentage
+                        <input type="number" name="percentage" min="0" max="100" step="0.01" placeholder="0 to 100" required>
+                    </label>
+                    <label>Course Selection
+                        <select name="course" required>
+                            <option value="">Select a course</option>
+                            <option>B.Tech</option>
+                            <option>M.Tech</option>
+                            <option>M.Sc</option>
+                            <option>PhD</option>
+                        </select>
+                    </label>
+                </div>
+                <span class="error" role="alert"></span>
+                <button class="button" type="submit">Submit</button>
+                <button class="button secondary" type="reset">Reset</button>
+            </form>
+
+            <!-- JavaScript adds one row for each submitted field. -->
+            <div id="confirmation" hidden>
+                <h3 class="success" role="status">Demo application submitted successfully.</h3>
+                <table aria-label="Submitted application details">
+                    <tbody id="application-details"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

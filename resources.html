@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resources and Alumni | IIT Delhi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="resources">
+    <!-- The same header and footer are used on all eight pages. -->
+    <header></header>
+    <main class="container page">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Resources and Alumni</p>
+        <h1>Resources and Alumni</h1>
+
+        <section id="library">
+            <h2>Library</h2>
+            <p>The Central Library lends textbooks and provides access to journals, reference materials and digital collections. Bring your student ID to borrow books.</p>
+            <ul>
+                <li><strong>Monday to Friday</strong> — 8 am to 10 pm</li>
+                <li><strong>Saturday and Sunday</strong> — 9 am to 6 pm</li>
+                <li><strong>Facilities</strong> — Reading halls, group study rooms, computers and printing</li>
+            </ul>
+        </section>
+        <div class="columns">
+            <section id="hostel">
+                <h2>Hostel</h2>
+                <p>Campus hostels have furnished rooms, a dining hall, Wi-Fi, laundry facilities and a common room. Students can request a room through the hostel office after admission.</p>
+                <p><strong>Sample fees</strong> — ₹12,000 per semester for a shared room and ₹3,500 per month for meals.</p>
+            </section>
+            <section id="sports">
+                <h2>Sports</h2>
+                <p>Students can join a team or use the campus facilities for recreation.</p>
+                <ul>
+                    <li>Cricket and football grounds</li>
+                    <li>Basketball, tennis and badminton courts</li>
+                    <li>Swimming pool, running track and gym</li>
+                    <li>Indoor table tennis and chess rooms</li>
+                </ul>
+            </section>
+        </div>
+
+        <section id="alumni">
+            <h2>Alumni Information</h2>
+            <p>Graduates can stay in touch with their batch, mentor students and take part in reunions. The alumni network also connects students with graduates who can share advice about careers and further study.</p>
+        </section>
+        <section id="register">
+            <h2>Alumni Registration</h2>
+            <p>Use sample details to try the form. All fields are required. This demo does not save your information.</p>
+            <form id="alumni-form" class="form-box" novalidate>
+                <div class="fields">
+                    <label>Full Name
+                        <input name="fullName" type="text" required>
+                    </label>
+                    <label>Email Address
+                        <input name="email" type="email" placeholder="name@example.com" required>
+                    </label>
+                    <label>Department
+                        <select name="department" required>
+                            <option value="">Select a department</option>
+                            <option>Computer Science and Engineering</option>
+                            <option>Electrical Engineering</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Civil Engineering</option>
+                            <option>Chemical Engineering</option>
+                            <option>Mathematics</option>
+                        </select>
+                    </label>
+                    <label>Graduation Year
+                        <input name="year" type="number" min="1961" placeholder="YYYY" required>
+                    </label>
+                </div>
+                <span class="error" role="alert"></span>
+                <button class="button" type="submit">Register</button>
+                <p class="success" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Indian Institute of Technology Delhi | IIT Delhi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+    <!-- The same header and footer are used on all eight pages. -->
+    <header></header>
+    <main>
+        <!-- The original IIT Delhi photograph is saved locally for offline use. -->
+        <div class="banner">
+            <img src="images/banner.jpg" alt="Graduates celebrating outside the IIT Delhi main building">
+            <div class="container caption">
+                <h1>Welcome to IIT Delhi</h1>
+                <p>An Institution of Eminence</p>
+            </div>
+        </div>
+
+        <!-- The small line symbols are part of the four shortcut links. -->
+        <nav class="container shortcuts" aria-label="Quick links" data-reveal>
+            <a href="research.html#areas">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 2h8M10 2v7L3 19q-1 3 2 3h14q3 0 2-3L14 9V2M7 14h10"/>
+                    <circle cx="11" cy="18" r=".6"/>
+                </svg>
+                <span><strong>Research</strong>Areas &amp; laboratories</span>
+            </a>
+            <a href="research.html#startups">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 13C10 4 16 2 22 2c0 6-2 12-11 16zM9 8H5l-3 5h4m10 2v4l-5 3v-4M6 17c-3 0-4 3-4 5 3 0 5-1 5-4"/>
+                    <circle cx="15.5" cy="8.5" r="2"/>
+                </svg>
+                <span><strong>Startups</strong>Innovation &amp; incubation</span>
+            </a>
+            <a href="#news">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 21H4a2 2 0 0 1-2-2V4h16v15a2 2 0 0 0 4 0V8h-4M6 8h4v4H6zM13 8h2m-2 4h2m-9 4h9"/>
+                </svg>
+                <span><strong>News</strong>Latest campus updates</span>
+            </a>
+            <a href="admission.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M23 9v7"/>
+                </svg>
+                <span><strong>Admissions</strong>Programmes &amp; eligibility</span>
+            </a>
+        </nav>
+
+        <section class="container announcements" id="announcements">
+            <h2>Important Announcements</h2>
+            <ul class="notices">
+                <li><a href="academics.html#calendar"><time datetime="2026-12-23">23 Dec 2026</time>Semester II registration schedule for 2026–27</a></li>
+                <li><a href="admission.html#postgraduate"><time datetime="2026-12-21">21 Dec 2026</time>Applications open for M.Tech, M.Sc and PhD programmes</a></li>
+                <li><a href="students.html#results"><time datetime="2026-12-18">18 Dec 2026</time>End-semester examination results for B.Tech students</a></li>
+                <li><a href="students.html#timetable"><time datetime="2026-12-15">15 Dec 2026</time>Revised timetable for fourth semester Computer Science students</a></li>
+            </ul>
+        </section>
+
+        <div class="institute">
+            <div class="container columns">
+                <section id="about" data-reveal>
+                    <h2>About the Institute</h2>
+                    <p>Established in 1961, the Indian Institute of Technology Delhi is a public institute in Hauz Khas, New Delhi. Students study engineering and science through lectures, laboratory work and independent projects.</p>
+                    <p id="more-about" hidden>On campus, students can join technical clubs, compete in sports and work with faculty on research. The institute also supports student teams as they build prototypes and start companies.</p>
+                    <button class="text-button" id="read-more" type="button" aria-expanded="false" aria-controls="more-about">Read More</button>
+                </section>
+                <section>
+                    <h2>Director’s Corner</h2>
+                    <p>Welcome to IIT Delhi. I encourage you to bring a question from your classroom into the lab, find a teammate from another department and see what you can build together.</p>
+                    <a class="more" href="contact.html#director">Director’s Message</a>
+                </section>
+                <section data-reveal>
+                    <h2>Academic Units</h2>
+                    <ul class="unit-links">
+                        <li><a href="academics.html#departments">Departments</a></li>
+                        <li><a href="academics.html#centres">Centres</a></li>
+                        <li><a href="academics.html#schools">Schools</a></li>
+                        <li><a href="research.html#laboratories">Research Facilities</a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <div class="container columns updates">
+            <section id="news" data-reveal>
+                <h2>Latest News</h2>
+                <ul class="dated-list">
+                    <li><time datetime="2026-12-22">22 Dec 2026</time>Student team wins the inter-college robotics challenge</li>
+                    <li><time datetime="2026-12-17">17 Dec 2026</time>Central Library opens a new group study room</li>
+                    <li><time datetime="2026-12-11">11 Dec 2026</time>Alumni fund new undergraduate research fellowships</li>
+                </ul>
+            </section>
+            <section id="events" data-reveal>
+                <h2>Upcoming Events</h2>
+                <ul class="dated-list">
+                    <li><time datetime="2027-01-04">04 Jan 2027</time>Student orientation, 10 am at the Lecture Hall Complex</li>
+                    <li><time datetime="2027-01-16">16 Jan 2027</time>Robotics workshop, 2 pm in the Robotics Lab</li>
+                    <li><time datetime="2027-02-06">06 Feb 2027</time>Startup showcase, 11 am at the Seminar Hall</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>

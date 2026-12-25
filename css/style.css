@@ -1,0 +1,500 @@
+/* Shared colours and basic spacing */
+:root {
+    --red: #b20d2b;
+    --dark: #252931;
+    --line: #dedfe2;
+    --light: #f5f6f7;
+}
+
+* { box-sizing: border-box; }
+/* Leave room for the navigation above the destination of an internal link. */
+html { scroll-padding-top: 49px; }
+body {
+    margin: 0;
+    color: #22252b;
+    background: white;
+    font: 16px/1.6 Arial, sans-serif;
+}
+.container { width: 89%; max-width: 1250px; margin: auto; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+h2 { font-size: 29px; margin-bottom: 19px; }
+h2::after {
+    content: "";
+    display: block;
+    width: 52px;
+    border-bottom: 3px solid var(--red);
+    margin-top: 10px;
+}
+h3 { font-size: 18px; line-height: 1.4; }
+p + p { margin-top: 12px; }
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button { padding: 0; border: 0; background: none; }
+:focus-visible { outline: 3px solid #2877cc; outline-offset: 3px; }
+section, [id] { scroll-margin-top: 24px; }
+svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* Information bar and institute name */
+.top-bar { background: var(--red); color: white; font-size: 14px; }
+.top-bar .container, .masthead, .credits .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.top-bar .container { min-height: 36px; }
+.top-bar .container div { display: flex; align-items: center; }
+.top-bar a { color: white; display: flex; align-items: center; gap: 7px; line-height: 1; }
+.top-bar a + a { border-left: 1px solid #ffffff70; margin-left: 19px; padding-left: 19px; }
+.top-bar svg { font-size: 17px; }
+.masthead { padding: 14px 0; }
+.brand, .location { display: flex; align-items: center; gap: 18px; }
+.brand:hover, .location:hover { text-decoration: none; }
+.brand { font: bold 34px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -0.6px; }
+/* The official emblem has white lines. Show them in red on the white header. */
+.brand img { filter: brightness(0) saturate(100%) invert(12%) sepia(93%) saturate(5167%) hue-rotate(340deg) brightness(80%); }
+.brand [lang="hi"] {
+    display: block;
+    margin-top: 6px;
+    font: 500 20px/1.35 Arial, sans-serif;
+    letter-spacing: 0;
+    color: var(--dark);
+}
+.location { gap: 11px; color: #52545b; font-size: 14px; line-height: 1.5; }
+.location b { color: var(--dark); font-size: 15px; }
+.location svg { color: var(--red); font-size: 28px; }
+.location:hover b { color: var(--red); }
+
+/* Only the menu stays at the top. The logo and information bar scroll away. */
+header { display: contents; }
+.main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--dark);
+    color: white;
+}
+.main-nav.scrolled { box-shadow: 0 3px 10px #0003; }
+.nav-row, #menu { display: flex; }
+.nav-row { font-size: 13px; font-weight: bold; }
+#menu { flex: 1; }
+#menu details { position: relative; flex: auto; }
+#menu summary, #menu > a, .nav-row button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: white;
+    height: 49px;
+    padding: 0 10px;
+    list-style: none;
+    text-decoration: none;
+}
+#menu > a, #search-button { padding: 0 18px; }
+/* A line grows from the left edge of the selected menu label. */
+#menu summary::before, #menu > a::before, .nav-row button::before {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: white;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+#menu summary:hover::before, #menu > a:hover::before, .nav-row button:hover::before,
+#menu summary:focus-visible::before, #menu > a:focus-visible::before,
+.nav-row button:focus-visible::before { transform: scaleX(1); }
+#menu summary::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-top: -4px;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: rotate(45deg);
+}
+#menu .active, #menu summary:hover, #menu details[open], #menu > a:hover,
+.nav-row button:hover, .nav-row button[aria-expanded="true"] { background: var(--red); }
+.dropdown {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 0;
+    min-width: 212px;
+    background: white;
+    border-top: 3px solid var(--red);
+    box-shadow: 0 3px 9px #0002;
+}
+#menu details:last-child .dropdown { left: auto; right: 0; }
+.dropdown a {
+    display: block;
+    padding: 11px 17px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: normal;
+}
+.dropdown a:hover { color: var(--red); background: var(--light); text-decoration: none; }
+#menu-button { display: none; }
+#search-button svg { font-size: 18px; stroke-width: 2.2; }
+#search-panel { padding: 20px 0; color: var(--dark); background: var(--light); border-bottom: 1px solid var(--line); }
+#matches { max-height: 230px; overflow: auto; }
+#matches:not(:empty) { margin-top: 12px; }
+#matches a { display: block; padding: 4px; }
+
+/* Homepage photograph with a caption above the shortcut row */
+.banner {
+    position: relative;
+    overflow: hidden;
+    height: clamp(355px, 29vw, 455px);
+    background: #161921;
+    color: white;
+}
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    opacity: 0.8;
+}
+.caption {
+    position: absolute;
+    bottom: 76px;
+    left: 0;
+    right: 0;
+    padding-left: 22px;
+    border-left: 5px solid #ec173d;
+    text-shadow: 0 2px 5px #000b;
+}
+.caption h1 { font-size: clamp(42px, 4vw, 64px); line-height: 1.08; }
+.caption p { margin-top: 8px; font-size: 20px; line-height: 1.3; }
+.shortcuts { position: relative; margin-top: -30px; display: flex; }
+.shortcuts a {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 26px 8px;
+    background: #f1f2f4;
+    color: #464951;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.shortcuts strong { display: block; font-size: 22px; color: var(--dark); margin-bottom: 3px; }
+.shortcuts svg { font-size: 44px; stroke-width: 1.45; color: var(--red); }
+.shortcuts a:nth-child(odd) { background: var(--red); color: white; }
+.shortcuts a:nth-child(odd) strong, .shortcuts a:nth-child(odd) svg { color: white; }
+.shortcuts a:hover { background: #e4e6e9; text-decoration: none; }
+.shortcuts a:nth-child(odd):hover { background: #930d26; }
+
+/* Lists and academic information on the home page */
+.announcements, .updates { padding: 38px 0 42px; }
+.notices, .unit-links, .dated-list { list-style: none; padding: 0; }
+.announcements h2, .updates h2 { margin-bottom: 6px; }
+.notices a, .dated-list li, .unit-links a {
+    display: flex;
+    align-items: center;
+    color: #22252b;
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    line-height: 1.45;
+}
+time {
+    flex: none;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--red);
+    font-weight: bold;
+    width: 112px;
+    border-right: 1px solid #ccc;
+    margin-right: 22px;
+}
+.notices a::after, .unit-links a::after {
+    content: "›";
+    margin-left: auto;
+    padding-left: 12px;
+    font: 24px/1 Arial, sans-serif;
+    color: var(--red);
+}
+.notices a:hover, .unit-links a:hover { color: var(--red); text-decoration: none; }
+.notices a:hover { background: #fff6f7; border-color: #e6bdc5; }
+.columns { display: flex; gap: 5%; }
+.columns > * { flex: 1; min-width: 0; }
+.institute { padding: 36px 0; background: var(--light); }
+.institute section, .updates section {
+    /* Give the hover shadow room without moving the headings. */
+    padding: 12px;
+    margin: -12px;
+}
+.institute .columns section:last-child { flex: 0.8; }
+.unit-links a { padding: 7px 0; }
+.more, .text-button { display: inline-block; font-weight: bold; color: var(--red); margin-top: 14px; }
+.more::after, .text-button::after { content: " →"; }
+.text-button:hover, .more:hover { color: #85081e; background: #fbe9ed; text-decoration: none; }
+
+/* Common footer */
+footer { color: #e1e2e6; background: var(--dark); border-top: 4px solid var(--red); font-size: 14px; }
+footer .columns { padding: 32px 0; line-height: 1.9; }
+footer .columns > div:first-child { flex: 1.7; }
+footer a { display: block; color: inherit; width: fit-content; }
+footer h3 { margin-bottom: 10px; color: white; }
+.credits { background: #191d23; color: #d0d3d8; font-size: 13px; }
+.credits .container { padding: 15px 0; gap: 20px; flex-wrap: wrap; }
+#back-to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    color: white;
+    background: var(--red);
+    font: bold 23px/1 Arial, sans-serif;
+    box-shadow: 0 2px 8px #0003;
+    visibility: hidden;
+    opacity: 0;
+}
+#back-to-top.visible { visibility: visible; opacity: 1; }
+#back-to-top:hover { background: #910922; }
+
+/* Inner pages and tables */
+.page { max-width: 1100px; padding: 25px 0 48px; }
+.breadcrumb { font-size: 14px; color: #5c6067; word-spacing: 3px; }
+.page h1 { font-size: 38px; color: var(--red); margin: 12px 0 0; }
+.page > section, .page > .columns { margin-top: 36px; }
+.page h2 { font-size: 26px; margin-bottom: 16px; }
+section:target h2 { color: var(--red); }
+#email:target thead { background: var(--red); }
+.page h3 { margin-bottom: 8px; }
+.page ul { margin-top: 8px; padding-left: 22px; }
+.page li { margin-top: 4px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: 16px; font-size: 15px; }
+th, td { padding: 11px 16px; border: 1px solid #d8dbe0; text-align: left; }
+thead { background: var(--dark); color: white; }
+tbody tr:nth-child(even) { background: var(--light); }
+tbody th { width: 28%; }
+.timetable { min-width: 800px; }
+.timetable th { width: auto; }
+#profile, #marks, #confirmation { max-width: 740px; margin-top: 20px; }
+#logout { margin-top: 15px; }
+#application-details td { overflow-wrap: anywhere; white-space: pre-line; }
+
+/* Simple forms. Labels are placed above their controls. */
+.form-box {
+    background: var(--light);
+    border: 1px solid var(--line);
+    margin-top: 16px;
+    padding: 24px;
+}
+.fields { display: flex; flex-wrap: wrap; gap: 16px 4%; margin-bottom: 20px; }
+.fields label { width: 48%; font-weight: bold; font-size: 15px; }
+.fields .wide { width: 100%; }
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #afb4ba;
+    background: white;
+    border-radius: 2px;
+    padding: 9px 12px;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 1.5;
+}
+input, select { height: 44px; }
+label input, label select, textarea { display: block; margin-top: 5px; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid transparent;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px #b20d2b20;
+}
+.inline-form { display: flex; gap: 10px; max-width: 620px; }
+.page .inline-form, #login-form .fields { margin-top: 15px; }
+.button {
+    background: var(--red);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    padding: 10px 23px;
+    border-radius: 2px;
+}
+.button + .button { margin-left: 7px; }
+.button:hover { background: #910922; }
+.secondary { color: var(--dark); background: #dfe2e6; }
+.secondary:hover { background: #d2d5da; }
+.error:not(:empty) { margin: 12px 0; color: #ad0e27; font-weight: bold; }
+label .error:not(:empty) { display: block; margin: 4px 0 0; font-size: 14px; }
+.success:not(:empty) { margin-top: 15px; color: #156238; font-weight: bold; }
+
+/* These animations end in the normal, fully visible layout. */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes banner-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+@keyframes dropdown-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* With reduced motion enabled, all content and controls appear immediately. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    main { animation: fade-in 0.4s ease-out; }
+    body[data-page="home"] main { animation-duration: 0.8s; }
+    .banner img { animation: banner-zoom 0.8s ease-in-out forwards; }
+    .caption { animation: rise 0.8s ease-out; }
+    .revealed { animation: rise 0.5s ease-out; }
+    details[open] .dropdown, #search-panel:not([hidden]) { animation: dropdown-in 0.25s ease-out; }
+
+    .main-nav { transition: box-shadow 0.25s ease-out; }
+    #menu details, #menu summary, #menu > a, .dropdown a, .unit-links a {
+        transition: color 0.25s ease-out, background-color 0.25s ease-out;
+    }
+    #menu summary::before, #menu > a::before, .nav-row button::before {
+        transition: transform 0.25s ease-out;
+    }
+    .notices a {
+        transition: color 0.25s ease-out, background-color 0.25s ease-out, border-color 0.25s ease-out;
+    }
+    .notices a::after { transition: transform 0.25s ease-out; }
+    .notices a:hover::after { transform: translateX(-6px); }
+
+    .shortcuts a, .institute section, .updates section {
+        transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, background-color 0.25s ease-out;
+    }
+    button, .more {
+        transition: transform 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out;
+    }
+    #back-to-top {
+        transition: opacity 0.25s, visibility 0.25s, background-color 0.2s, transform 0.2s;
+        transition-timing-function: ease-out;
+    }
+    button:active, .more:active { transform: translateY(1px) scale(0.98); }
+
+    input, select, textarea { transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out; }
+    .error:not(:empty), .success:not(:empty), #profile, #marks, #matches:not(:empty) {
+        animation: fade-in 0.25s ease-out;
+    }
+}
+
+/* Avoid a lingering raised card on touch screens. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .shortcuts a:hover, .institute section:hover, .updates section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px #2529311a;
+        z-index: 1;
+    }
+    .institute section:hover { background: white; }
+    .updates section:hover { background: var(--light); }
+    button:hover:not(:active), .more:hover:not(:active) { transform: translateY(-2px); }
+}
+
+/* Tighter spacing keeps all ten options visible on a laptop. */
+@media (max-width: 1410px) {
+    .nav-row { width: 94%; font-size: 12px; }
+    #menu summary { padding: 0 7px; }
+    #menu > a, #search-button { padding: 0 13px; }
+}
+@media (max-width: 1190px) {
+    .nav-row { width: 98%; font-size: 11px; }
+    #menu summary { gap: 6px; padding: 0 5px; }
+    #menu > a, #search-button { padding: 0 9px; }
+    .container:not(.nav-row) { width: 92%; }
+    .shortcuts a { gap: 12px; font-size: 13px; }
+    .shortcuts strong { font-size: 20px; }
+    .shortcuts svg { font-size: 36px; }
+    .columns { gap: 3%; }
+    h2 { font-size: 25px; }
+}
+
+/* On tablets and phones a button opens the full menu. */
+@media (max-width: 1020px) {
+    .main-nav { max-height: 100dvh; overflow-y: auto; }
+    .nav-row { width: 92%; flex-wrap: wrap; justify-content: space-between; font-size: 14px; }
+    #menu-button { display: block; }
+    #menu { display: none; flex-basis: 100%; order: 3; }
+    #menu.expanded { display: block; }
+    #menu summary, #menu > a { justify-content: space-between; padding: 0 14px; height: 44px; }
+    #menu details { border-top: 1px solid #ffffff36; }
+    .dropdown { position: static; box-shadow: none; border: none; }
+    .location { display: none; }
+    .brand { font-size: 29px; }
+    .brand img { width: 72px; height: 72px; }
+    .brand [lang="hi"] { font-size: 18px; }
+    .shortcuts { flex-wrap: wrap; }
+    .shortcuts a { flex: 1 1 50%; padding: 18px 8px; gap: 16px; font-size: 14px; }
+    .shortcuts span { width: 166px; }
+    .shortcuts a:nth-child(3) { order: 1; }
+    .columns { flex-direction: column; gap: 30px; }
+    .credits .container { gap: 5px; }
+}
+@media (max-width: 640px) {
+    #back-to-top { right: 10px; bottom: 10px; width: 36px; height: 36px; }
+    .top-bar { font-size: 12px; }
+    .top-bar a + a { margin-left: 8px; padding-left: 8px; }
+    .top-bar svg { display: none; }
+    .brand { font-size: 22px; letter-spacing: -0.25px; gap: 12px; }
+    .brand img { width: 62px; height: 62px; }
+    .brand [lang="hi"] { font-size: 16px; margin-top: 5px; }
+    .banner { height: 300px; }
+    .banner img { object-position: 60% 50%; opacity: 0.72; }
+    .caption { bottom: 48px; padding-left: 12px; border-width: 4px; }
+    .caption h1 { font-size: 7.35vw; }
+    .caption p { font-size: 16px; margin-top: 6px; }
+    .shortcuts { margin-top: -18px; }
+    .shortcuts a { gap: 10px; padding: 19px 4px; font-size: 0; }
+    .shortcuts svg { font-size: 28px; }
+    .shortcuts span { width: auto; }
+    .shortcuts strong { font-size: 17px; margin: 0; }
+    .announcements, .updates, .institute { padding: 28px 0; }
+    .notices a, .dated-list li { display: block; position: relative; }
+    .notices a { padding-right: 24px; }
+    .notices a::after { position: absolute; top: 35%; right: 0; }
+    time { display: block; margin-bottom: 5px; border: none; font-size: 13px; }
+    .page h1 { font-size: 32px; }
+    h2, .page h2 { font-size: clamp(19px, 6.1vw, 24px); }
+    .page > section, .page > .columns { margin-top: 28px; }
+    th, td { padding: 9px; }
+    .form-box { padding: 16px; }
+    .fields label { width: 100%; }
+    .button { padding: 10px 15px; }
+    .inline-form { gap: 6px; }
+}
+@media (max-width: 405px) {
+    .top-bar .container { flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 10px 0; }
+    .top-bar a + a { margin-left: 12px; padding-left: 12px; }
+    .brand { font-size: 20px; }
+    .brand [lang="hi"] { font-size: 14px; }
+    .shortcuts strong { font-size: 16px; }
+    .shortcuts svg { font-size: 25px; }
+    .inline-form { flex-wrap: wrap; }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>For Students | IIT Delhi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="students">
+    <!-- The same header and footer are used on all eight pages. -->
+    <header></header>
+    <main class="container page">
+        <p class="breadcrumb"><a href="index.html">Home</a> / For Students</p>
+        <h1>For Students</h1>
+
+        <section id="login">
+            <h2>Student Login</h2>
+            <form id="login-form" class="form-box" novalidate>
+                <p>Demo username <strong>student</strong> &nbsp; · &nbsp; Password <strong>12345</strong></p>
+                <div class="fields">
+                    <label>Username
+                        <input type="text" name="username" autocomplete="username" required>
+                    </label>
+                    <label>Password
+                        <input type="password" name="password" autocomplete="current-password" required>
+                    </label>
+                </div>
+                <p class="error" role="alert"></p>
+                <button class="button" type="submit">Login</button>
+            </form>
+
+            <!-- This fictional profile stays hidden until the login is correct. -->
+            <div id="profile" hidden>
+                <table aria-label="Student profile">
+                    <tbody>
+                        <tr><th>Student Name</th><td>Aditya Yadav</td></tr>
+                        <tr><th>Branch</th><td>Computer Science and Engineering</td></tr>
+                        <tr><th>Year</th><td>Second Year</td></tr>
+                        <tr><th>Semester</th><td>Fourth Semester</td></tr>
+                        <tr><th>Student ID</th><td>2025CS001</td></tr>
+                    </tbody>
+                </table>
+                <button class="button" id="logout" type="button">Logout</button>
+            </div>
+        </section>
+
+        <section id="results">
+            <h2>Examination Results</h2>
+            <p>Try a sample roll number from <strong>2025CS001</strong> to <strong>2025CS004</strong>.</p>
+            <form id="result-form" class="inline-form" novalidate>
+                <input type="text" name="roll" aria-label="Roll number" placeholder="Enter roll number" required>
+                <button class="button" type="submit">Search Result</button>
+            </form>
+            <p class="error" id="result-error" role="alert"></p>
+            <div id="marks" hidden>
+                <h3 id="student-name" aria-live="polite"></h3>
+                <table>
+                    <thead><tr><th>Subject</th><th>Marks out of 100</th></tr></thead>
+                    <tbody id="mark-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="timetable">
+            <h2>Weekly Timetable</h2>
+            <p>B.Tech in Computer Science and Engineering · Fourth Semester</p>
+            <div class="table-wrap">
+                <table class="timetable">
+                    <thead>
+                        <tr><th>Day</th><th>9–10 am</th><th>10–11 am</th><th>11 am–12 pm</th><th>12–1 pm</th><th>1–3 pm</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th>Monday</th><td>Application Programming</td><td>Algorithms</td><td>Mathematics</td><td rowspan="5">Lunch</td><td>Programming Lab</td></tr>
+                        <tr><th>Tuesday</th><td>Databases</td><td>Operating Systems</td><td>Algorithms</td><td>Database Lab</td></tr>
+                        <tr><th>Wednesday</th><td>Mathematics</td><td>Application Programming</td><td>Databases</td><td>Project Work</td></tr>
+                        <tr><th>Thursday</th><td>Algorithms</td><td>Mathematics</td><td>Operating Systems</td><td>Systems Lab</td></tr>
+                        <tr><th>Friday</th><td>Operating Systems</td><td>Databases</td><td>Application Programming</td><td>Algorithms Lab</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

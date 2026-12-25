@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration and Contact | IIT Delhi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="administration">
+    <!-- The same header and footer are used on all eight pages. -->
+    <header></header>
+    <main class="container page">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Administration and Contact</p>
+        <h1>Administration and Contact</h1>
+
+        <section id="director">
+            <h2>Director’s Message</h2>
+            <p>Welcome to IIT Delhi. I encourage you to bring a question from your classroom into the lab, find a teammate from another department and see what you can build together.</p>
+            <p>When a first attempt fails, write down what you learnt and try again. Share your results with the people who could use your work. Their questions may lead you to your next project.</p>
+            <p><em>Sample message for this student project</em></p>
+        </section>
+
+        <section id="office">
+            <h2>Administration Office</h2>
+            <p>Indian Institute of Technology Delhi, Hauz Khas, New Delhi – 110016, India</p>
+            <div class="table-wrap" id="email">
+                <table>
+                    <thead><tr><th>Office</th><th>Telephone</th><th>Email</th></tr></thead>
+                    <tbody>
+                        <tr><td>Director’s Office</td><td>011-2659-1701</td><td>director@admin.iitd.ac.in</td></tr>
+                        <tr><td>Undergraduate Admissions</td><td>011-2659-1718</td><td>arugs@admin.iitd.ac.in</td></tr>
+                        <tr><td>Postgraduate Admissions</td><td>011-2654-8511</td><td>aracad@admin.iitd.ac.in</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>All fields are required. This practice form checks your message locally and does not send email.</p>
+            <form id="contact-form" class="form-box" novalidate>
+                <div class="fields">
+                    <label>Name
+                        <input name="fullName" type="text" required>
+                    </label>
+                    <label>Email
+                        <input name="email" type="email" placeholder="name@example.com" required>
+                    </label>
+                    <label class="wide">Message
+                        <textarea name="message" rows="4" required></textarea>
+                    </label>
+                </div>
+                <span class="error" role="alert"></span>
+                <button class="button" type="submit">Submit</button>
+                <p class="success" role="status"></p>
+            </form>
+        </section>
+
+        <div class="columns">
+            <section id="tenders">
+                <h2>Tenders</h2>
+                <h3>Supply of laboratory furniture · Sample notice</h3>
+                <p>The purchase office invites quotations for 20 computer desks and 40 chairs by 15 January 2027. A quotation should include the price, delivery schedule and warranty.</p>
+            </section>
+            <section id="recruiters">
+                <h2>Recruiters</h2>
+                <p>The placement office coordinates internships and campus interviews. Employers can prepare a role description with eligible branches, required skills, pay and proposed interview dates for the placement team.</p>
+            </section>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>
